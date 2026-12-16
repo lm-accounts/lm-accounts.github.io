@@ -58,3 +58,12 @@ footer small{font-size:14px}
  .button{font-size:17px}
  .platform-strip b{font-size:17px}
 }
+
+
+/* Founder profile section */
+.about{grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:clamp(32px,6vw,76px)}
+.about-profile{display:flex;flex-direction:column;align-items:center;gap:14px}
+.about-profile img{display:block;width:100%;max-width:360px;aspect-ratio:1/1;object-fit:cover;border-radius:18px;border:5px solid #fff;box-shadow:0 14px 38px rgba(35,40,45,.16)}
+.about-profile span{font-size:12px;font-weight:700;letter-spacing:.16em;color:#697178;text-align:center}
+.about-copy h2{margin-top:0}
+@media(max-width:800px){.about{grid-template-columns:1fr;gap:28px}.about-profile img{max-width:330px}}
