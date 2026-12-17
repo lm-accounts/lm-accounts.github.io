@@ -871,3 +871,85 @@ footer small { font-size: 12px; }
   .platform-mark.taxi-mark small { font-size: 8px !important; }
   .platform-logo-set .platform-more { font-size: 10px !important; }
 }
+
+
+/* ===== Dec 17 final usability polish ===== */
+/* The hero banner is embedded directly in index.html, so it no longer depends on an external asset path. */
+.hero-art .hero-banner {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 3 / 1 !important;
+  object-fit: contain !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+/* A polished open-ended note after the platform names, not another pretend brand logo. */
+.platform-logo-set { grid-template-columns: repeat(8, minmax(0, 1fr)) !important; }
+.platform-logo-set .platform-more {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 2px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  color: #34383d !important;
+  font: 800 10px/1.25 Manrope, sans-serif !important;
+  letter-spacing: .13em !important;
+  text-align: center !important;
+  white-space: normal !important;
+}
+.platform-logo-set .platform-more b { font-size: 11px !important; }
+.platform-logo-set .platform-more small {
+  display: block !important;
+  color: #808890 !important;
+  font: 600 8px/1.3 "DM Sans", sans-serif !important;
+  letter-spacing: .1em !important;
+}
+/* Referral cards keep the current dark glass styling, but are larger and easier to scan. */
+.referral-steps { gap: 17px !important; align-items: stretch !important; }
+.referral-steps article {
+  min-height: 218px !important;
+  padding: 29px 24px 26px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+}
+.referral-steps span { width: 34px !important; height: 34px !important; font-size: 12px !important; }
+.referral-steps h3 { font-size: 21px !important; margin: 18px 0 11px !important; }
+.referral-steps p { font-size: 15px !important; line-height: 1.7 !important; }
+/* Social buttons use the same restrained charcoal/silver visual language. */
+.social-links {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  margin-top: 2px !important;
+}
+.social-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 9px !important;
+  min-height: 43px !important;
+  padding: 9px 13px !important;
+  color: #fff !important;
+  background: rgba(255,255,255,.09) !important;
+  border: 1px solid rgba(255,255,255,.28) !important;
+  border-radius: 4px !important;
+  text-decoration: none !important;
+  font: 700 12px/1.2 Manrope, sans-serif !important;
+  transition: background .2s ease, transform .2s ease !important;
+}
+.social-button:hover { background: rgba(255,255,255,.17) !important; transform: translateY(-2px); }
+.social-button svg { width: 18px !important; height: 18px !important; flex: 0 0 18px !important; }
+.social-button b { color: #d9c9a1 !important; font-size: 13px !important; }
+@media (max-width: 800px) {
+  .platform-logo-set { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  .platform-logo-set .platform-more { min-height: 28px !important; }
+  .referral-steps article { min-height: 154px !important; padding: 23px 22px 24px !important; }
+  .referral-steps h3 { font-size: 20px !important; }
+  .referral-steps p { font-size: 15px !important; }
+  .social-links { width: 100% !important; }
+  .social-button { flex: 1 1 135px !important; }
+}
