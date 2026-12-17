@@ -480,3 +480,66 @@ footer small { font-size: 12px; }
 @media (max-width: 800px) {
   .price-cards { grid-template-columns: 1fr !important; }
 }
+
+
+/* Final fixes: no white logo card, softly feathered hero artwork, and reliable inline platform marks. */
+.hero-art { overflow: visible; }
+.hero-art .logo-frame {
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+  -webkit-mask-image: radial-gradient(ellipse 88% 88% at 50% 49%, #000 74%, rgba(0,0,0,.92) 84%, transparent 100%);
+  mask-image: radial-gradient(ellipse 88% 88% at 50% 49%, #000 74%, rgba(0,0,0,.92) 84%, transparent 100%);
+}
+.hero-art .logo-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: normal;
+}
+.platform-logo-set {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(18px, 2.8vw, 38px);
+  width: min(1120px, 100%);
+  margin: 0 auto;
+}
+.platform-logo-set .platform-logo {
+  display: block;
+  width: auto;
+  height: 36px;
+  max-width: 155px;
+  flex: 0 1 auto;
+  overflow: visible;
+}
+.platform-logo-set .taxi-logo { width: 74px; height: 38px; }
+.platform-logo-set .uber-logo { width: 72px; }
+.platform-logo-set .bolt-logo { width: 94px; }
+.platform-logo-set .deliveroo-logo { width: 122px; }
+.platform-logo-set .just-eat-logo { width: 104px; }
+.platform-logo-set .amazon-flex-logo { width: 145px; }
+.platform-logo-set .stuart-logo { width: 86px; }
+@media (max-width: 800px) {
+  .platform-logo-set { gap: 20px 24px; }
+  .platform-logo-set .platform-logo { height: 32px; }
+  .platform-logo-set .taxi-logo { width: 64px; height: 34px; }
+  .platform-logo-set .uber-logo { width: 62px; }
+  .platform-logo-set .bolt-logo { width: 82px; }
+  .platform-logo-set .deliveroo-logo { width: 108px; }
+  .platform-logo-set .just-eat-logo { width: 94px; }
+  .platform-logo-set .amazon-flex-logo { width: 126px; }
+  .platform-logo-set .stuart-logo { width: 76px; }
+}
+@media (max-width: 520px) {
+  .hero-art .logo-frame {
+    -webkit-mask-image: radial-gradient(ellipse 94% 92% at 50% 49%, #000 80%, rgba(0,0,0,.9) 90%, transparent 100%);
+    mask-image: radial-gradient(ellipse 94% 92% at 50% 49%, #000 80%, rgba(0,0,0,.9) 90%, transparent 100%);
+  }
+  .platform-logo-set { gap: 17px 19px; }
+}
