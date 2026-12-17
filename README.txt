@@ -25,3 +25,5 @@ BEFORE PUBLIC LAUNCH:
 - Confirm the precise services and MTD scope you are able and authorised to provide.
 - Do not collect UTRs, National Insurance numbers, passwords or tax documents through this static website or ordinary WhatsApp messages.
 - This static website has no backend, database, client portal or online payment processing.
+
+New page: forms.html — contains separate English and Arabic Google Forms links.
