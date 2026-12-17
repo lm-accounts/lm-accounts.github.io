@@ -20,3 +20,10 @@ The platform logos are inline SVG in index.html, so they no longer depend on sep
 
 NOTE
 This is a static website with no backend, database, client portal or online payment processing. Do not collect UTRs, National Insurance numbers, passwords or tax documents through ordinary website or WhatsApp messages. Ensure the privacy notice and terms are suitable before launch.
+
+
+VISUAL POLISH UPDATE
+- Platform marks are compact inline SVGs in a responsive aligned grid.
+- Stylesheet cache version is now v5 to force browsers to load the corrected logo sizing.
+- Hero logo image is cropped and feathered with transparency; its CSS frame, padding and shadow are removed.
+- Referral reward is now a larger, prominent £5 offer card.
