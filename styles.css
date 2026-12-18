@@ -1437,3 +1437,10 @@ footer small { font-size: 12px; }
   .mtd-quarter, .mtd-due-date, .mtd-deadline-row strong { font-size: 13px !important; text-align: left !important; }
   .deadline-board-links a { font-size: 12px !important; }
 }
+
+
+/* Footer WhatsApp contact button icon */
+.contact-actions .whatsapp-button { display: inline-flex; align-items: center; justify-content: center; gap: 11px; }
+.contact-actions .whatsapp-icon { display: inline-block; width: 23px; height: 23px; flex: 0 0 23px; color: #25D366; }
+.contact-actions .whatsapp-button span { line-height: 1.2; }
+@media (max-width: 520px) { .contact-actions .whatsapp-icon { width: 22px; height: 22px; flex-basis: 22px; } }
