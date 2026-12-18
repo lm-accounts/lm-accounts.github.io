@@ -29,3 +29,6 @@ SOCIAL LINKS
 
 NOTE
 This is a static website with no backend, database, client portal or online payment processing. Do not collect UTRs, National Insurance numbers, passwords or tax documents through ordinary website or WhatsApp messages. Ensure the privacy notice and terms are suitable before launch.
+
+
+LATEST UPDATE: Tax deadline dashboard now uses two side-by-side panels (Self Assessment left, MTD right), with date and live clock in a shared row above both panels. At narrower widths, the panels stack for readability.

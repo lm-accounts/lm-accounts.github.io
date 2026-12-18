@@ -8,7 +8,7 @@
 <title>LM Accounts | Making Tax Simple</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="styles.css?v=20261218-3" rel="stylesheet"/>
+<link href="styles.css?v=20261218-two-panels" rel="stylesheet"/>
 </head>
 <body>
 <header class="site-header"><a aria-label="LM Accounts home" class="brand" href="#home"><img alt="LM Accounts metallic silver logo" src="assets/lm-accounts-logo.webp"/><span><b>LM ACCOUNTS</b><small>MAKING TAX SIMPLE</small></span></a>
@@ -43,20 +43,20 @@
 </div>
 <span class="deadline-live-pill"><i></i> LIVE</span>
 </div>
-<div class="deadline-clock-row">
+<div class="deadline-clock-row" aria-label="Current UK date and live time">
 <div class="deadline-today">
 <span>TODAY · UK DATE</span>
 <strong id="deadline-today-date">Friday, 18 December 2026</strong>
 </div>
 <div class="deadline-clock">
-<span>LIVE UK TIME · DEVICE CLOCK</span>
+<span>LIVE UK TIME</span>
 <strong id="deadline-uk-time">--:--:--</strong>
 </div>
 </div>
-<div class="deadline-board-columns">
-<div class="sa-deadline-block">
+<div class="deadline-panels-grid">
+<section class="sa-deadline-block deadline-panel" aria-label="Self Assessment return deadlines">
 <div class="deadline-section-title">
-<span>SELF ASSESSMENT RETURN DUE</span>
+<span>SELF ASSESSMENT RETURN DEADLINES</span>
 <strong id="deadline-sa-year">2025/26</strong>
 </div>
 <p class="deadline-period" id="deadline-sa-period">Tax year 6 April 2025 – 5 April 2026</p>
@@ -68,8 +68,8 @@
 <div><b>Online return</b><small id="deadline-online-date">31 January 2027</small></div>
 <strong id="deadline-online-count">44 days left</strong>
 </div>
-</div>
-<div class="mtd-deadline-block">
+</section>
+<section class="mtd-deadline-block deadline-panel" aria-label="MTD quarterly update deadlines">
 <div class="deadline-section-title mtd-title">
 <span>MTD QUARTERLY UPDATE DEADLINES</span>
 <strong id="deadline-mtd-year">2026/27</strong>
@@ -80,12 +80,13 @@
 <div class="mtd-deadline-row" id="mtd-q3-row"><span class="mtd-quarter">Q3 · to 5 January</span><span class="mtd-due-date" id="mtd-q3-date">7 February 2027</span><strong id="mtd-q3-count">51 days left</strong></div>
 <div class="mtd-deadline-row" id="mtd-q4-row"><span class="mtd-quarter">Q4 · to 5 April</span><span class="mtd-due-date" id="mtd-q4-date">7 May 2027</span><strong id="mtd-q4-count">140 days left</strong></div>
 </div>
-<p class="deadline-footnote">Standard tax-year update periods for taxpayers required to use MTD for Income Tax. Your circumstances or accounting period may affect which dates apply.</p><p class="deadline-clock-note">The clock refreshes every second using the visitor’s device clock, shown in UK time.</p>
-</div>
+<p class="deadline-footnote">Standard tax-year update periods for taxpayers required to use MTD for Income Tax. Your circumstances or accounting period may affect which dates apply.</p>
+</section>
 </div>
 <div class="deadline-board-links">
 <a href="https://www.gov.uk/self-assessment-tax-returns/deadlines" rel="noopener noreferrer" target="_blank">HMRC Self Assessment dates ↗</a>
 <a href="https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/send-quarterly-updates" rel="noopener noreferrer" target="_blank">HMRC MTD update dates ↗</a>
+<span class="deadline-clock-note">UK date and time update automatically every second.</span>
 </div>
 </aside>
 </div><div class="service-grid"><article class="service-card"><div class="service-icon">▤</div><h3>Self Assessment</h3><p>Preparation support for self-employed drivers, including income and allowable business expense information.</p><a href="#contact">Ask about a tax return →</a></article><article class="service-card"><div class="service-icon">↗</div><h3>Making Tax Digital support</h3><p>Help understanding quarterly digital record-keeping and submission requirements, where applicable.</p><a href="#contact">Ask about MTD →</a></article><article class="service-card"><div class="service-icon">£</div><h3>Tax and expenses guidance</h3><p>Practical explanations of business income, records and expenses that may be allowable under tax rules.</p><a href="#contact">Make an enquiry →</a></article></div></section>
