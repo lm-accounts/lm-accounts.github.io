@@ -1120,3 +1120,80 @@ footer small { font-size: 12px; }
 .mtd-quarter { width: auto; min-width: 116px; }
 .deadline-clock-note { margin: 5px 0 0; color: #8f989f; font-size: 8px; line-height: 1.35; }
 @media (max-width: 480px) { .mtd-quarter { min-width: 104px; font-size: 9px; } }
+
+/* ===== Dashboard contrast and readability repair ===== */
+.tax-deadline-board {
+  color: #30343a !important;
+  background: linear-gradient(145deg, #f5f6f7 0%, #e9ecef 100%) !important;
+  border: 1px solid #d7dce0 !important;
+  border-top: 5px solid #c93f4b !important;
+  box-shadow: 0 16px 38px rgba(32,39,45,.10) !important;
+}
+.tax-deadline-board::after { color: rgba(47,54,60,.045) !important; }
+.deadline-kicker { color: #a83340 !important; font-size: 11px !important; }
+.deadline-board-top h3 { color: #262b30 !important; font-size: 28px !important; }
+.deadline-live-pill {
+  color: #9d2631 !important;
+  background: #fff0f0 !important;
+  border-color: #e8b7bc !important;
+  font-size: 10px !important;
+}
+.deadline-live-pill i { background: #d33d49 !important; box-shadow: 0 0 0 4px rgba(211,61,73,.12) !important; }
+.deadline-clock-row { background: #fff !important; border: 1px solid #d9dee2 !important; }
+.deadline-today span, .deadline-clock span, .deadline-section-title span {
+  color: #626b73 !important; font-size: 10px !important;
+}
+.deadline-today strong { color: #252a2f !important; font-size: 16px !important; }
+.deadline-clock strong { color: #bd303d !important; font-size: 25px !important; }
+.sa-deadline-block { border-bottom-color: #cdd3d8 !important; }
+.deadline-section-title strong { color: #252a2f !important; font-size: 15px !important; }
+.deadline-period { color: #68717a !important; font-size: 12px !important; }
+.deadline-row { min-height: 44px !important; border-top-color: #d9dee2 !important; }
+.deadline-row b { color: #252a2f !important; font-size: 13px !important; }
+.deadline-row small { color: #66717a !important; font-size: 12px !important; }
+.deadline-row strong { color: #986313 !important; font-size: 12px !important; }
+.deadline-row strong.is-past { color: #b52e3a !important; }
+.deadline-row strong.is-today { color: #b52e3a !important; }
+.mtd-deadline-row {
+  min-height: 39px !important;
+  background: #fff !important;
+  border: 1px solid #dce1e5 !important;
+  border-radius: 4px !important;
+}
+.mtd-quarter { min-width: 108px !important; color: #8b5d12 !important; font-size: 12px !important; }
+.mtd-due-date { color: #303840 !important; font-size: 12px !important; }
+.mtd-deadline-row strong { min-width: 110px !important; color: #986313 !important; font-size: 12px !important; }
+.mtd-deadline-row strong.is-past { color: #b52e3a !important; }
+.mtd-deadline-row.is-next { background: #fff1f1 !important; border-color: #e4aeb4 !important; border-left: 4px solid #c93f4b !important; }
+.deadline-footnote { color: #65707a !important; font-size: 11px !important; line-height: 1.55 !important; }
+.deadline-clock-note { color: #69737b !important; font-size: 10px !important; }
+.deadline-board-links a { color: #a42e39 !important; font-size: 11px !important; border-bottom-color: rgba(164,46,57,.35) !important; }
+.deadline-board-links a:hover { color: #6d1d25 !important; }
+
+/* Icon-only social links, with an explicit Follow us on label. */
+.social-follow { display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 9px !important; margin-top: 5px !important; }
+.social-follow-label { color: rgba(255,255,255,.78) !important; font: 700 10px/1.2 Manrope, sans-serif !important; letter-spacing: .18em !important; }
+.social-links { display: flex !important; align-items: center !important; gap: 12px !important; width: auto !important; }
+.social-button {
+  width: 52px !important; height: 52px !important; min-height: 52px !important;
+  flex: 0 0 52px !important; padding: 0 !important; gap: 0 !important;
+  border: 0 !important; border-radius: 50% !important; color: #fff !important;
+  box-shadow: 0 5px 14px rgba(0,0,0,.18) !important;
+}
+.social-button svg { display: block !important; width: 27px !important; height: 27px !important; flex: 0 0 27px !important; }
+.social-button span, .social-button b { display: none !important; }
+.facebook-social { background: #1877f2 !important; }
+.instagram-social { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%) !important; }
+.social-button:hover { transform: translateY(-3px) scale(1.04) !important; filter: brightness(1.08) !important; }
+@media (max-width: 480px) {
+  .deadline-board-top h3 { font-size: 24px !important; }
+  .deadline-today strong { font-size: 14px !important; }
+  .deadline-clock strong { font-size: 22px !important; }
+  .deadline-row b { font-size: 12px !important; }
+  .deadline-row small { font-size: 11px !important; }
+  .deadline-row strong, .mtd-deadline-row strong { font-size: 11px !important; min-width: 84px !important; }
+  .mtd-quarter { min-width: 72px !important; font-size: 10px !important; }
+  .mtd-due-date { font-size: 11px !important; }
+  .deadline-footnote { font-size: 10px !important; }
+  .deadline-board-links a { font-size: 10px !important; }
+}
