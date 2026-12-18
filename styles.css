@@ -1381,3 +1381,59 @@ footer small { font-size: 12px; }
   .deadline-row strong { font-size: 12px !important; }
   .deadline-board-links { gap: 8px 12px !important; }
 }
+
+
+/* ===== Final readability refinement: keep the paired-panel layout ===== */
+.tax-deadline-board { font-size: 15px !important; }
+.deadline-board-top { margin-bottom: 15px !important; }
+.deadline-kicker { font-size: 12px !important; letter-spacing: .17em !important; }
+.deadline-board-top h3 { font-size: clamp(26px, 1.8vw, 32px) !important; }
+.deadline-live-pill { font-size: 12px !important; padding: 7px 11px !important; }
+.deadline-clock-row { min-height: 84px !important; padding: 15px 20px !important; }
+.deadline-today span, .deadline-clock span { font-size: 12px !important; }
+.deadline-today strong { font-size: clamp(17px, 1.15vw, 20px) !important; }
+.deadline-clock strong { font-size: clamp(27px, 1.8vw, 33px) !important; }
+.deadline-panel { padding: 20px 20px 18px !important; }
+.deadline-section-title span { font-size: 12px !important; }
+.deadline-section-title strong { font-size: 17px !important; }
+.deadline-period { font-size: 14px !important; line-height: 1.45 !important; }
+.deadline-row { min-height: 62px !important; padding: 11px 0 !important; }
+.deadline-row b { font-size: 16px !important; }
+.deadline-row small { font-size: 14px !important; }
+.deadline-row strong { font-size: 15px !important; }
+.mtd-deadline-row { min-height: 51px !important; padding: 10px 12px !important; gap: 10px !important; }
+.mtd-quarter { font-size: 14px !important; }
+.mtd-due-date { font-size: 14px !important; }
+.mtd-deadline-row strong { font-size: 14px !important; }
+.deadline-footnote { font-size: 12px !important; line-height: 1.55 !important; }
+.deadline-board-links { gap: 10px 20px !important; margin-top: 14px !important; }
+.deadline-board-links a { font-size: 13px !important; }
+.deadline-clock-note { font-size: 12px !important; }
+@media (max-width: 1100px) {
+  .deadline-panel { padding: 20px 18px 17px !important; }
+}
+@media (max-width: 700px) {
+  .deadline-board-top h3 { font-size: 26px !important; }
+  .deadline-section-title span { font-size: 11px !important; }
+  .deadline-section-title strong { font-size: 16px !important; }
+  .deadline-row b { font-size: 15px !important; }
+  .deadline-row small { font-size: 13px !important; }
+  .deadline-row strong { font-size: 14px !important; }
+  .mtd-deadline-row { grid-template-columns: minmax(84px, .8fr) minmax(110px, 1fr) minmax(90px, auto) !important; gap: 8px !important; }
+  .mtd-quarter, .mtd-due-date, .mtd-deadline-row strong { font-size: 13px !important; }
+  .deadline-footnote { font-size: 12px !important; }
+}
+@media (max-width: 480px) {
+  .deadline-clock-row { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+  .deadline-clock { text-align: right !important; }
+  .deadline-today strong { font-size: 15px !important; }
+  .deadline-clock strong { font-size: 23px !important; }
+  .deadline-panel { padding: 17px 14px 15px !important; }
+  .deadline-row { min-height: 58px !important; }
+  .deadline-row b { font-size: 14px !important; }
+  .deadline-row small { font-size: 12px !important; }
+  .deadline-row strong { font-size: 13px !important; }
+  .mtd-deadline-row { grid-template-columns: 1fr !important; gap: 4px !important; align-items: start !important; padding: 10px 11px !important; }
+  .mtd-quarter, .mtd-due-date, .mtd-deadline-row strong { font-size: 13px !important; text-align: left !important; }
+  .deadline-board-links a { font-size: 12px !important; }
+}

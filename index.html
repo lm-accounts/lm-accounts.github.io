@@ -8,7 +8,7 @@
 <title>LM Accounts | Making Tax Simple</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="styles.css?v=20261218-two-panels" rel="stylesheet"/>
+<link href="styles.css?v=20261218-readability-2" rel="stylesheet"/>
 </head>
 <body>
 <header class="site-header"><a aria-label="LM Accounts home" class="brand" href="#home"><img alt="LM Accounts metallic silver logo" src="assets/lm-accounts-logo.webp"/><span><b>LM ACCOUNTS</b><small>MAKING TAX SIMPLE</small></span></a>
@@ -62,7 +62,7 @@
 <p class="deadline-period" id="deadline-sa-period">Tax year 6 April 2025 – 5 April 2026</p>
 <div class="deadline-row">
 <div><b>Paper return</b><small id="deadline-paper-date">31 October 2026</small></div>
-<strong id="deadline-paper-count">48 days overdue</strong>
+<strong id="deadline-paper-count">Expired</strong>
 </div>
 <div class="deadline-row">
 <div><b>Online return</b><small id="deadline-online-date">31 January 2027</small></div>
@@ -75,8 +75,8 @@
 <strong id="deadline-mtd-year">2026/27</strong>
 </div>
 <div class="mtd-deadline-list">
-<div class="mtd-deadline-row" id="mtd-q1-row"><span class="mtd-quarter">Q1 · to 5 July</span><span class="mtd-due-date" id="mtd-q1-date">7 August 2026</span><strong id="mtd-q1-count">133 days overdue</strong></div>
-<div class="mtd-deadline-row" id="mtd-q2-row"><span class="mtd-quarter">Q2 · to 5 October</span><span class="mtd-due-date" id="mtd-q2-date">7 November 2026</span><strong id="mtd-q2-count">41 days overdue</strong></div>
+<div class="mtd-deadline-row" id="mtd-q1-row"><span class="mtd-quarter">Q1 · to 5 July</span><span class="mtd-due-date" id="mtd-q1-date">7 August 2026</span><strong id="mtd-q1-count">Expired</strong></div>
+<div class="mtd-deadline-row" id="mtd-q2-row"><span class="mtd-quarter">Q2 · to 5 October</span><span class="mtd-due-date" id="mtd-q2-date">7 November 2026</span><strong id="mtd-q2-count">Expired</strong></div>
 <div class="mtd-deadline-row" id="mtd-q3-row"><span class="mtd-quarter">Q3 · to 5 January</span><span class="mtd-due-date" id="mtd-q3-date">7 February 2027</span><strong id="mtd-q3-count">51 days left</strong></div>
 <div class="mtd-deadline-row" id="mtd-q4-row"><span class="mtd-quarter">Q4 · to 5 April</span><span class="mtd-due-date" id="mtd-q4-date">7 May 2027</span><strong id="mtd-q4-count">140 days left</strong></div>
 </div>
@@ -170,11 +170,10 @@
     const utcDayNumber = (year, monthIndex, day) => Date.UTC(year, monthIndex, day) / 86400000;
 
     function daysMessage(delta) {
-      if (delta > 1) return `${delta} days left`;
-      if (delta === 1) return '1 day left';
+      if (delta < 0) return 'Expired';
       if (delta === 0) return 'Due today';
-      if (delta === -1) return '1 day overdue';
-      return `${Math.abs(delta)} days overdue`;
+      if (delta === 1) return '1 day left';
+      return `${delta} days left`;
     }
 
     function updateDeadline(dateId, countId, due, today) {

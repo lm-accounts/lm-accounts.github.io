@@ -53,11 +53,10 @@
     const utcDayNumber = (year, monthIndex, day) => Date.UTC(year, monthIndex, day) / 86400000;
 
     function daysMessage(delta) {
-      if (delta > 1) return `${delta} days left`;
-      if (delta === 1) return '1 day left';
+      if (delta < 0) return 'Expired';
       if (delta === 0) return 'Due today';
-      if (delta === -1) return '1 day overdue';
-      return `${Math.abs(delta)} days overdue`;
+      if (delta === 1) return '1 day left';
+      return `${delta} days left`;
     }
 
     function updateDeadline(dateId, countId, due, today) {
