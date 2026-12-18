@@ -1444,3 +1444,49 @@ footer small { font-size: 12px; }
 .contact-actions .whatsapp-icon { display: inline-block; width: 23px; height: 23px; flex: 0 0 23px; color: #25D366; }
 .contact-actions .whatsapp-button span { line-height: 1.2; }
 @media (max-width: 520px) { .contact-actions .whatsapp-icon { width: 22px; height: 22px; flex-basis: 22px; } }
+
+
+/* WhatsApp footer CTA: icon matches the 52px social-logo circles. */
+.contact-actions .whatsapp-button {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 13px !important;
+  width: max-content !important;
+  max-width: 100% !important;
+  min-height: 72px !important;
+  padding: 10px 18px !important;
+  white-space: nowrap !important;
+}
+.contact-actions .whatsapp-button .whatsapp-icon {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 52px !important;
+  height: 52px !important;
+  min-width: 52px !important;
+  max-width: 52px !important;
+  min-height: 52px !important;
+  max-height: 52px !important;
+  flex: 0 0 52px !important;
+  padding: 10px !important;
+  border-radius: 50% !important;
+  background: #25D366 !important;
+  color: #ffffff !important;
+  overflow: visible !important;
+}
+.contact-actions .whatsapp-button span:first-of-type {
+  display: inline-block !important;
+  white-space: nowrap !important;
+  line-height: 1.2 !important;
+  font-size: 15px !important;
+}
+.contact-actions .whatsapp-button span:last-of-type {
+  font-size: 15px !important;
+  flex: 0 0 auto !important;
+}
+@media (max-width: 520px) {
+  .contact-actions .whatsapp-button { width: 100% !important; min-height: 72px !important; gap: 12px !important; padding: 9px 14px !important; }
+  .contact-actions .whatsapp-button .whatsapp-icon { width: 52px !important; height: 52px !important; min-width: 52px !important; max-width: 52px !important; flex-basis: 52px !important; }
+  .contact-actions .whatsapp-button span:first-of-type { font-size: 14px !important; }
+}
