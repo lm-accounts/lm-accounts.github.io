@@ -1,135 +1,211 @@
-/* LM Accounts website interactions and live UK tax deadline calendar. */
+/* LM Accounts 2026/27 self-employed tax estimator. */
 (() => {
   'use strict';
+  const byId = id => document.getElementById(id);
 
-  const byId = (id) => document.getElementById(id);
+  function initTaxCalculator() {
+    const incomeInput = byId('tax-calc-income');
+    const expensesInput = byId('tax-calc-expenses');
+    const regionInput = byId('tax-calc-region');
+    const calculateButton = byId('tax-calc-calculate');
+    const clearButton = byId('tax-calc-clear');
+    if (!incomeInput || !expensesInput || !regionInput) return;
 
-  function initNavigation() {
-    const year = byId('year');
-    if (year) year.textContent = String(new Date().getFullYear());
-
-    const toggle = document.querySelector('.menu-toggle');
-    const nav = document.querySelector('.nav');
-    if (!toggle || !nav) return;
-
-    toggle.addEventListener('click', () => {
-      const open = nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-    });
-    nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
-      nav.classList.remove('open');
-      toggle.setAttribute('aria-expanded', 'false');
-    }));
-  }
-
-  function initLiveTaxCalendar() {
-    const required = [
-      'deadline-today-date', 'deadline-uk-time', 'deadline-sa-year', 'deadline-sa-period',
-      'deadline-paper-date', 'deadline-paper-count', 'deadline-online-date', 'deadline-online-count',
-      'deadline-mtd-year', 'mtd-q1-date', 'mtd-q1-count', 'mtd-q2-date', 'mtd-q2-count',
-      'mtd-q3-date', 'mtd-q3-count', 'mtd-q4-date', 'mtd-q4-count'
+    const outputIds = [
+      'tax-calc-profit', 'tax-calc-income-tax', 'tax-calc-class4',
+      'tax-calc-total', 'tax-calc-after-tax'
     ];
-    if (!required.every((id) => byId(id))) return;
+    const currency = new Intl.NumberFormat('en-GB', {
+      style: 'currency', currency: 'GBP', maximumFractionDigits: 0,
+      minimumFractionDigits: 0
+    });
+    const money = amount => currency.format(Math.max(0, Number(amount) || 0));
 
-    const timezone = 'Europe/London';
-    const dateFormatter = new Intl.DateTimeFormat('en-GB', {
-      timeZone: timezone, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
-    });
-    const timeFormatter = new Intl.DateTimeFormat('en-GB', {
-      timeZone: timezone, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
-    });
-    const shortDateFormatter = new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric'
-    });
-    const londonDateParts = (date) => {
-      const parts = new Intl.DateTimeFormat('en-GB', {
-        timeZone: timezone, year: 'numeric', month: 'numeric', day: 'numeric'
-      }).formatToParts(date);
-      const part = (name) => Number(parts.find((item) => item.type === name).value);
-      return { year: part('year'), month: part('month'), day: part('day') };
-    };
-    const taxYearLabel = (startYear) => `${startYear}/${String(startYear + 1).slice(-2)}`;
-    const utcDayNumber = (year, monthIndex, day) => Date.UTC(year, monthIndex, day) / 86400000;
-
-    function daysMessage(delta) {
-      if (delta < 0) return 'Expired';
-      if (delta === 0) return 'Due today';
-      if (delta === 1) return '1 day left';
-      return `${delta} days left`;
+    function readAmount(input) {
+      const value = input.value.trim() === '' ? NaN : Number(input.value);
+      return Number.isFinite(value) && value >= 0 ? value : NaN;
     }
 
-    function updateDeadline(dateId, countId, due, today) {
-      const dateEl = byId(dateId);
-      const countEl = byId(countId);
-      const dueDate = new Date(Date.UTC(due.year, due.month, due.day, 12));
-      const delta = utcDayNumber(due.year, due.month, due.day) -
-        utcDayNumber(today.year, today.month - 1, today.day);
-      dateEl.textContent = shortDateFormatter.format(dueDate);
-      countEl.textContent = daysMessage(delta);
-      countEl.classList.toggle('is-past', delta < 0);
-      countEl.classList.toggle('is-today', delta === 0);
-      return delta;
+    function personalAllowance(profit) {
+      return Math.max(0, 12570 - Math.max(0, (profit - 100000) / 2));
+    }
+
+    function incomeTax(profit, region) {
+      const allowance = personalAllowance(profit);
+      const taxable = Math.max(0, profit - allowance);
+      let bands;
+      if (region === 'scotland') {
+        // 2026/27 Scottish bands, with the advanced band adjusted for any tapered allowance.
+        const advancedBand = Math.max(0, 125140 - allowance - 62430);
+        bands = [
+          [3967, 0.19], [12989, 0.20], [14136, 0.21],
+          [31338, 0.42], [advancedBand, 0.45], [Infinity, 0.48]
+        ];
+      } else {
+        // 2026/27 England, Wales and Northern Ireland bands.
+        const higherBand = Math.max(0, 125140 - allowance - 37700);
+        bands = [[37700, 0.20], [higherBand, 0.40], [Infinity, 0.45]];
+      }
+      let remaining = taxable;
+      let tax = 0;
+      for (const [width, rate] of bands) {
+        if (remaining <= 0) break;
+        const taxableInBand = Math.min(remaining, width);
+        tax += taxableInBand * rate;
+        remaining -= taxableInBand;
+      }
+      return tax;
+    }
+
+    function class4NationalInsurance(profit) {
+      const mainBand = Math.max(0, Math.min(profit, 50270) - 12570);
+      const upperBand = Math.max(0, profit - 50270);
+      return mainBand * 0.06 + upperBand * 0.02;
+    }
+
+    function showBlankResults() {
+      outputIds.forEach(id => {
+        const output = byId(id);
+        if (output) output.textContent = '—';
+      });
+      const profitOutput = byId('tax-calc-profit');
+      if (profitOutput) profitOutput.classList.remove('number-green');
+    }
+
+    function setCurrency(id, value) {
+      const output = byId(id);
+      if (!output) return;
+      output.textContent = money(value);
+      output.dir = 'ltr';
+      output.lang = 'en-GB';
     }
 
     function update() {
-      const now = new Date();
-      const today = londonDateParts(now);
-      byId('deadline-today-date').textContent = dateFormatter.format(now);
-      byId('deadline-uk-time').textContent = timeFormatter.format(now);
+      const income = readAmount(incomeInput);
+      const expenses = readAmount(expensesInput);
+      if (!Number.isFinite(income) || !Number.isFinite(expenses)) {
+        showBlankResults();
+        return false;
+      }
 
-      // The Self Assessment return shown is for the latest completed tax year.
-      const afterTaxYearStart = today.month > 4 || (today.month === 4 && today.day >= 6);
-      const saStartYear = afterTaxYearStart ? today.year - 1 : today.year - 2;
-      byId('deadline-sa-year').textContent = taxYearLabel(saStartYear);
-      byId('deadline-sa-period').textContent = `Tax year 6 April ${saStartYear} – 5 April ${saStartYear + 1}`;
-      updateDeadline('deadline-paper-date', 'deadline-paper-count',
-        { year: saStartYear + 1, month: 9, day: 31 }, today);
-      updateDeadline('deadline-online-date', 'deadline-online-count',
-        { year: saStartYear + 2, month: 0, day: 31 }, today);
+      const profit = Math.max(0, income - expenses);
+      const tax = incomeTax(profit, regionInput.value);
+      const class4 = class4NationalInsurance(profit);
+      const total = tax + class4;
+      const afterTax = Math.max(0, profit - total);
 
-      // Standard MTD periods assume a 6 April–5 April tax-year accounting period.
-      const mtdStartYear = afterTaxYearStart ? today.year : today.year - 1;
-      byId('deadline-mtd-year').textContent = taxYearLabel(mtdStartYear);
-      const deadlines = [
-        { q: 'q1', year: mtdStartYear, month: 7, day: 7 },
-        { q: 'q2', year: mtdStartYear, month: 10, day: 7 },
-        { q: 'q3', year: mtdStartYear + 1, month: 1, day: 7 },
-        { q: 'q4', year: mtdStartYear + 1, month: 4, day: 7 }
-      ];
-      let nextMarked = false;
-      deadlines.forEach((item) => {
-        const delta = updateDeadline(`mtd-${item.q}-date`, `mtd-${item.q}-count`,
-          { year: item.year, month: item.month, day: item.day }, today);
-        const row = byId(`mtd-${item.q}-row`);
-        if (!row) return;
-        row.classList.toggle('is-past', delta < 0);
-        row.classList.toggle('is-next', delta >= 0 && !nextMarked);
-        if (delta >= 0 && !nextMarked) nextMarked = true;
+      setCurrency('tax-calc-profit', profit);
+      setCurrency('tax-calc-income-tax', tax);
+      setCurrency('tax-calc-class4', class4);
+      setCurrency('tax-calc-total', total);
+      setCurrency('tax-calc-after-tax', afterTax);
+      const profitOutput = byId('tax-calc-profit');
+      if (profitOutput) profitOutput.classList.toggle('number-green', profit > 0);
+      return true;
+    }
+
+    // Recalculate as the visitor edits either amount or changes their tax region.
+    incomeInput.addEventListener('input', update);
+    expensesInput.addEventListener('input', update);
+    regionInput.addEventListener('change', update);
+
+    if (calculateButton) {
+      calculateButton.addEventListener('click', event => {
+        event.preventDefault();
+        if (!incomeInput.value.trim()) { incomeInput.focus(); return; }
+        if (!expensesInput.value.trim()) { expensesInput.focus(); return; }
+        update();
       });
     }
 
-    try {
-      update();
-      // Update once per second so the UK clock displays live seconds.
-      window.setInterval(() => {
-        try { update(); } catch (error) { console.error('LM Accounts deadline refresh failed:', error); }
-      }, 1000);
-    } catch (error) {
-      console.error('LM Accounts deadline calendar failed to initialise:', error);
-      byId('deadline-today-date').textContent = 'Live date unavailable — check device settings';
-      byId('deadline-uk-time').textContent = '--:--:--';
+    if (clearButton) {
+      clearButton.addEventListener('click', event => {
+        event.preventDefault();
+        incomeInput.value = '';
+        expensesInput.value = '';
+        regionInput.value = 'rUK';
+        showBlankResults();
+        incomeInput.focus();
+      });
     }
-  }
 
-  function start() {
-    initNavigation();
-    initLiveTaxCalendar();
+    window.addEventListener('lmaccounts:languagechange', update);
+    showBlankResults();
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', start, { once: true });
+    document.addEventListener('DOMContentLoaded', initTaxCalculator, { once: true });
   } else {
-    start();
+    initTaxCalculator();
   }
+})();
+
+
+/* LM Accounts FAQ search, topic filters and single-open accordion. */
+(() => {
+  'use strict';
+  function initFaq() {
+    const root = document.querySelector('.faq-section');
+    if (!root || root.dataset.faqReady === 'true') return;
+    root.dataset.faqReady = 'true';
+    const search = root.querySelector('#faq-search');
+    const filters = [...root.querySelectorAll('[data-faq-filter]')];
+    const categories = [...root.querySelectorAll('[data-faq-category]')];
+    const items = [...root.querySelectorAll('[data-faq-item]')];
+    const count = root.querySelector('#faq-results-count');
+    const noResults = root.querySelector('#faq-no-results');
+    if (!search || !filters.length || !categories.length) return;
+    let activeCategory = 'getting-to-know';
+
+    function isArabic() { return document.documentElement.lang === 'ar'; }
+    function setActiveFilter(id) {
+      filters.forEach(button => {
+        const active = button.dataset.faqFilter === id;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+    function update() {
+      const query = search.value.trim().toLocaleLowerCase();
+      let visibleCount = 0;
+      categories.forEach(category => {
+        let categoryCount = 0;
+        const categoryId = category.dataset.faqCategory;
+        const categoryIsActive = categoryId === activeCategory;
+        category.querySelectorAll('[data-faq-item]').forEach(item => {
+          const matches = !query || item.textContent.toLocaleLowerCase().includes(query);
+          const visible = query ? matches : categoryIsActive;
+          item.hidden = !visible;
+          if (visible) categoryCount += 1;
+          if (!visible && item.open) item.open = false;
+        });
+        category.hidden = categoryCount === 0;
+        visibleCount += categoryCount;
+      });
+      if (noResults) noResults.hidden = visibleCount !== 0;
+      if (count) {
+        count.textContent = isArabic()
+          ? `عرض ${new Intl.NumberFormat('ar').format(visibleCount)} من أصل ١٥ سؤالًا`
+          : `Showing ${visibleCount} of 15 questions`;
+      }
+      if (!query) setActiveFilter(activeCategory);
+      else filters.forEach(button => { button.classList.remove('is-active'); button.setAttribute('aria-pressed','false'); });
+    }
+
+    filters.forEach(button => button.addEventListener('click', () => {
+      activeCategory = button.dataset.faqFilter;
+      search.value = '';
+      categories.forEach(category => category.querySelectorAll('details[open]').forEach(item => { item.open = false; }));
+      update();
+    }));
+    search.addEventListener('input', update);
+    items.forEach(item => item.addEventListener('toggle', () => {
+      if (!item.open) return;
+      items.forEach(other => { if (other !== item) other.open = false; });
+    }));
+    window.addEventListener('lmaccounts:languagechange', update);
+    update();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initFaq, {once:true});
+  else initFaq();
 })();
